@@ -1,0 +1,38 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: index.html existe y es un HTML válido
+        run: |
+          test -f index.html
+          grep -qi '<!DOCTYPE html>' index.html
+          grep -q '<html' index.html
+          grep -q '</html>' index.html
+
+      - name: Todas las imágenes existen
+        run: |
+          ls $(grep -oE '(src|href)="[^"]+\.(png|jpe?g|svg|ico|gif|webp)"' index.html | cut -d'"' -f2) \
+             $(grep -oE 'url\([^)]+\.(png|jpe?g|svg|gif|webp)\)' style.css | sed -E 's/url\((.*)\)/\1/')
+
+      - name: Todas las <img> tienen alt
+        run: "! grep -n '<img' index.html | grep -v 'alt='"
+
+      - name: javascript.js está enlazado y existe
+        run: |
+          grep -q '<script src="javascript.js"' index.html
+          test -f javascript.js
+
+      - name: style.css está enlazado y existe
+        run: |
+          grep -q 'href="style.css"' index.html
+          test -f style.css

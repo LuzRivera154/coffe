@@ -34,7 +34,7 @@ body {
 
 /* HEADER - NAV - LOGO */
 .header {
-    background-image: url(barista.jpg);
+    background-image: url(img/barista.jpg);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -196,7 +196,7 @@ body {
 /* SECCION 3 CHECKOUT*/
 
 .container_checkout {
-    background-image: url(seccion3.png);
+    background-image: url(img/seccion3.png);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -299,7 +299,7 @@ body {
 
 
 .container_newsletters {
-    background-image: linear-gradient(rgba(134, 116, 116, 0.51), rgba(157, 151, 151, 0.47)), url(image.png);
+    background-image: linear-gradient(rgba(134, 116, 116, 0.51), rgba(157, 151, 151, 0.47)), url(img/image.png);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
